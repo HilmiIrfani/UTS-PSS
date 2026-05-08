@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Dashboard | Minimalist</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --border-color: #e5e7eb;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --bg-body: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Container Minimalis */
+        .main-wrapper {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .header-border {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 24px;
+            margin-bottom: 40px;
+        }
+
+        /* Card Tanpa Warna Mencolok */
+        .section-card {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            height: 100%;
+            transition: border-color 0.2s ease;
+        }
+
+        .section-card:hover {
+            border-color: #333;
+        }
+
+        .section-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        /* Button Minimalis & Rapi */
+        .btn-action {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            background: none;
+            margin-bottom: 10px;
+        }
+
+        .btn-action:hover {
+            background-color: #f9fafb;
+            border-color: #d1d5db;
+            color: #000;
+        }
+
+        .btn-run {
+            background-color: #111827;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            transition: opacity 0.2s;
+        }
+
+        .btn-run:hover {
+            opacity: 0.8;
+            color: #fff;
+        }
+
+        /* Tabel API Clean */
+        .table-clean {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .table-clean th {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            padding: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .table-clean td {
+            padding: 16px 12px;
+            border-bottom: 1px solid #f3f4f6;
+            font-size: 0.9rem;
+        }
+
+        code {
+            color: #4b5563;
+            background: #f3f4f6;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-wrapper">
+        <div class="header-border d-flex justify-content-between align-items-end">
+            <div>
+                <h4 class="fw-bold mb-1">Simple LMS Dashboard</h4>
+                <p class="text-muted mb-0 small">Internal Administration Control</p>
+            </div>
+            <div class="small text-muted">A11.2023.15348</div>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-6">
+                <div class="section-card">
+                    <h6 class="section-title">Core Management</h6>
+                    <a href="/admin/" class="btn-action">
+                        <span><i class="bi bi-shield-check me-2"></i> Django Admin</span>
+                        <i class="bi bi-chevron-right small opacity-50"></i>
+                    </a>
+                    <a href="/silk/" class="btn-action">
+                        <span><i class="bi bi-activity me-2"></i> Performance (Silk)</span>
+                        <i class="bi bi-chevron-right small opacity-50"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="section-card">
+                    <h6 class="section-title">Data Analysis</h6>
+                    <a href="/course-stat/" class="btn-action">
+                        <span><i class="bi bi-database me-2"></i> Course Metrics</span>
+                        <i class="bi bi-chevron-right small opacity-50"></i>
+                    </a>
+                    <a href="/user-stats/" class="btn-action">
+                        <span><i class="bi bi-pie-chart me-2"></i> User Participation</span>
+                        <i class="bi bi-chevron-right small opacity-50"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5">
+            <h6 class="section-title">System Endpoints</h6>
+            <div class="table-responsive">
+                <table class="table-clean">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Endpoint</th>
+                            <th class="text-end">Operation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="fw-medium">Users</td>
+                            <td><code>/users/</code></td>
+                            <td class="text-end"><a href="/users/" class="btn-run text-decoration-none">Explore</a></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-medium">Courses</td>
+                            <td><code>/courses/</code></td>
+                            <td class="text-end"><a href="/courses/" class="btn-run text-decoration-none">Explore</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="fw-medium">Database</td>
+                            <td><code>/insert-user/</code></td>
+                            <td class="text-end"><a href="/insert-user/"
+                                    class="btn-run text-decoration-none">Execute</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <footer class="mt-5 pt-5 text-center">
+            <p class="small text-muted mb-0">Pemrograman Sisi Server &copy; 2026</p>
+        </footer>
+    </div>
+
+</body>
+
+</html>

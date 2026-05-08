@@ -1,0 +1,29 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="mb-4">
+    <h2 class="text-info">📊 Financial Analytics</h2>
+    <p class="text-secondary">Data agregasi harga dari seluruh kursus yang tersedia.</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="stat-card p-4 text-center">
+            <h6 class="text-secondary">Harga Tertinggi</h6>
+            <h3 class="text-danger">Rp {{ data.price__max }}</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card p-4 text-center">
+            <h6 class="text-secondary">Harga Terendah</h6>
+            <h3 class="text-success">Rp {{ data.price__min }}</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card p-4 text-center">
+            <h6 class="text-secondary">Rata-rata Harga</h6>
+            <h3 class="text-primary">Rp {{ data.price__avg|floatformat:0 }}</h3>
+        </div>
+    </div>
+</div>
+{% endblock %}

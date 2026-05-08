@@ -1,0 +1,90 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="text-info fw-bold mb-0">👥 User Analytics Dashboard</h2>
+            <p class="text-secondary">Data partisipasi dan distribusi kursus pengguna.</p>
+        </div>
+        <span class="badge bg-dark border border-secondary p-2">Status: Live Data</span>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="stat-card p-3 text-center">
+                <h6 class="text-secondary text-uppercase small">Total Non-Admin</h6>
+                <h2 class="text-white">{{ data.total_non_admin_users }}</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card p-3 text-center border-start border-primary border-4">
+                <h6 class="text-secondary text-uppercase small">With Courses</h6>
+                <h2 class="text-primary">{{ data.total_users_with_courses }}</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card p-3 text-center border-start border-warning border-4">
+                <h6 class="text-secondary text-uppercase small">Without Courses</h6>
+                <h2 class="text-warning">{{ data.total_users_without_courses }}</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card p-3 text-center border-start border-info border-4">
+                <h6 class="text-secondary text-uppercase small">Avg Courses/User</h6>
+                <h2 class="text-info">{{ data.average_courses_per_user|floatformat:2 }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <h5 class="text-white mb-3"><i class="bi bi-star-fill text-warning me-2"></i>Top Participant</h5>
+            <div class="stat-card p-4 bg-gradient">
+                <div class="text-center">
+                    <div class="bg-warning text-dark d-inline-block rounded-circle p-3 mb-3">
+                        <i class="bi bi-person-badge fs-1"></i>
+                    </div>
+                    <h4 class="text-white mb-1">{{ data.top_user.username }}</h4>
+                    <p class="text-secondary small mb-3">{{ data.top_user.email }}</p>
+                    <div class="bg-dark rounded-pill py-2 px-3 d-inline-block">
+                        <span class="text-warning fw-bold">{{ data.top_user.total_courses }} Courses Taken</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <h5 class="text-white mb-3"><i class="bi bi-exclamation-circle text-secondary me-2"></i>Inactive Users (No
+                Courses)</h5>
+            <div class="table-custom border border-secondary">
+                <table class="table table-dark table-hover mb-0">
+                    <thead class="table-dark">
+                        <tr class="text-secondary">
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Email Address</th>
+                            <th class="text-end">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in data.users_no_courses %}
+                        <tr>
+                            <td>#{{ user.id }}</td>
+                            <td class="fw-bold">{{ user.username }}</td>
+                            <td class="text-secondary">{{ user.email|default:"No email provided" }}</td>
+                            <td class="text-end"><span class="badge bg-secondary opacity-50">Inactive</span></td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-center py-4 text-secondary">All users have joined at least one
+                                course.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
